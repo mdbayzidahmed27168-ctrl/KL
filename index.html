@@ -555,552 +555,6 @@
   </div>
 
 
-    <!-- Full-Screen FISH KL (3D Realistic Character Fishing Game) View -->
-  <div id="fishKlView" class="hidden fixed inset-0 z-50 bg-[#05080f] flex flex-col overflow-hidden">
-    <div class="w-full max-w-md mx-auto h-full flex flex-col justify-between px-3 py-2 gap-1.5 relative">
-
-      <!-- Premium Big Win Banner Overlay -->
-      <div id="fishKlBigWinBanner" class="hidden pointer-events-none fixed inset-0 z-[85] flex items-center justify-center px-5">
-        <div id="fishKlBigWinCard" class="w-full max-w-xs rounded-3xl border-2 border-amber-300 bg-gradient-to-b from-[#2a1704]/95 via-[#120b24]/95 to-[#061524]/95 px-6 py-5 text-center shadow-[0_0_60px_rgba(245,158,11,0.75)] banner-flash">
-          <div class="text-xs font-black tracking-[0.25em] text-amber-200 uppercase">PREMIUM</div>
-          <div class="text-4xl font-black gold-text tracking-tight mt-0.5 drop-shadow">BIG WIN</div>
-          <div id="fishKlBigWinFish" class="text-3xl mt-1.5">🦑</div>
-          <div id="fishKlBigWinAmount" class="text-2xl font-black text-emerald-300 mt-1">+0.00 BDT</div>
-        </div>
-      </div>
-
-      <!-- Floating Small Catch Banner -->
-      <div id="fishKlBanner" class="hidden pointer-events-none fixed inset-x-0 top-16 z-[70] flex justify-center px-5">
-        <div id="fishKlBannerInner" class="px-5 py-2 rounded-full border border-amber-300/70 bg-black/90 text-amber-200 shadow-xl text-center font-black text-sm tracking-wide banner-flash">
-          CATCH!
-        </div>
-      </div>
-
-      <!-- Auto Fishing Rounds Modal -->
-      <div id="fishKlAutoModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-xs bg-[#11111a] border border-teal-400/40 rounded-3xl p-5 space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-black text-teal-300 uppercase tracking-wide">অটো ফিশিং রাউন্ড</h3>
-            <button id="fishKlAutoModalClose" type="button" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center active:scale-90">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                <path d="M18 6 6 18M6 6l12 12"/>
-              </svg>
-            </button>
-          </div>
-          <p class="text-xs font-semibold text-slate-300">কতবার অটো মাছ ধরবে সিলেক্ট করুন:</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-frounds="3" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">3</button>
-            <button type="button" data-frounds="5" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">5</button>
-            <button type="button" data-frounds="10" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">10</button>
-            <button type="button" data-frounds="20" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">20</button>
-            <button type="button" data-frounds="50" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">50</button>
-            <button type="button" data-frounds="100" class="fish-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-teal-400 active:scale-95 transition">100</button>
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <input
-              id="fishKlAutoCustomRounds"
-              type="number"
-              min="1"
-              max="999"
-              placeholder="কাস্টম"
-              class="flex-1 bg-[#07070b] border border-white/15 rounded-xl px-3 py-2 text-center text-white font-extrabold text-sm outline-none focus:border-teal-400"
-            />
-            <button id="fishKlAutoConfirmRoundsBtn" type="button" class="px-5 py-2 rounded-xl bg-teal-400 text-black font-black text-sm active:scale-95 transition">
-              ওকে
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Bar -->
-      <header class="flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2">
-          <button
-            id="fishKlBackBtn"
-            type="button"
-            class="w-9 h-9 rounded-full bg-[#12121a] border border-white/15 text-white flex items-center justify-center shadow-lg active:scale-90 transition"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/>
-            </svg>
-          </button>
-          <div class="px-3 py-1 rounded-full bg-[#12121a] border border-teal-400/35 text-teal-300 text-xs font-black tracking-wide">
-            FISH KL 3D
-          </div>
-        </div>
-        <div id="fishKlRoundBadge" class="px-3 py-1 rounded-full gold-gradient text-black text-xs font-black tracking-wide">
-          Manual
-        </div>
-      </header>
-
-      <!-- 3D Realistic Character Dock + River Canvas -->
-      <div class="relative rounded-2xl overflow-hidden border border-teal-400/30 bg-[#050e18] shadow-2xl flex-1 min-h-[240px]">
-        <canvas id="fishKlCanvas" class="block w-full h-full"></canvas>
-      </div>
-
-      <!-- Controls -->
-      <div class="space-y-1.5 shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            id="fishKlSwitchSideBtn"
-            type="button"
-            class="flex-1 py-1.5 rounded-full bg-[#14141e] border border-white/15 text-teal-200 text-[11px] font-extrabold tracking-wider uppercase active:scale-95 transition"
-          >
-            AIM: LEFT / RIGHT
-          </button>
-
-          <label class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#14141e] border border-white/15 cursor-pointer select-none">
-            <input id="fishKlAutoToggle" type="checkbox" class="sr-only peer" />
-            <div class="relative w-8 h-4 bg-[#2a2a3a] rounded-full peer peer-checked:bg-teal-500 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-            <span class="text-[11px] font-bold text-slate-200">Auto</span>
-          </label>
-        </div>
-
-        <button
-          id="fishKlActionBtn"
-          type="button"
-          class="w-full py-2.5 rounded-2xl bg-[#28a745] hover:bg-[#2fc051] border border-[#4ade80]/40 text-white font-black text-base tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition"
-        >
-          <span id="fishKlActionTitle">CAST BET</span>
-          <span id="fishKlActionSub" class="text-xs font-extrabold opacity-95">0.50 BDT</span>
-        </button>
-
-        <div class="flex items-center justify-between gap-2 bg-[#111118] border border-white/10 rounded-full px-3 py-1">
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold text-slate-400">Bet BDT</span>
-            <input
-              id="fishKlBetInput"
-              type="text"
-              readonly
-              value="0.50"
-              class="w-20 bg-[#07070b] border border-white/10 rounded-full px-2 py-0.5 text-center text-amber-300 font-extrabold text-sm outline-none"
-            />
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="fishKlMinusBtn" type="button" class="w-8 h-8 rounded-full bg-[#1e1e2c] border border-white/10 text-white font-black text-base flex items-center justify-center active:scale-90 disabled:opacity-40">−</button>
-            <button id="fishKlPlusBtn" type="button" class="w-8 h-8 rounded-full bg-[#1e1e2c] border border-white/10 text-white font-black text-base flex items-center justify-center active:scale-90 disabled:opacity-40">+</button>
-          </div>
-        </div>
-
-        <!-- Win Box -->
-        <div class="flex items-center justify-between bg-[#0e1722] border border-amber-400/40 rounded-xl px-3.5 py-1.5 shadow-inner">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200">WIN</span>
-          <span id="fishKlWinBox" class="text-sm font-black text-emerald-300">0.00 BDT</span>
-        </div>
-
-        <!-- Balance Box directly below Win Box -->
-        <footer class="flex items-center justify-between bg-[#111118] border border-teal-500/30 rounded-xl px-3.5 py-1.5">
-          <span class="text-[11px] font-black tracking-wider text-teal-300">BALANCE</span>
-          <div class="flex items-baseline gap-1">
-            <span id="fishKlBalance" class="text-sm font-extrabold text-[#4ade80]">10,000.00</span>
-            <span class="text-[10px] font-bold text-slate-300">BDT</span>
-          </div>
-        </footer>
-      </div>
-    </div>
-  </div>
-
-<!-- App Container -->
-  <div class="w-full max-w-md mx-auto min-h-screen flex flex-col relative pb-24">
-
-    <!-- Header -->
-    <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#07070b]/85 border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center shadow-lg shadow-amber-500/20">
-          <span class="text-black font-black text-base tracking-tighter">KL</span>
-        </div>
-        <span class="text-xl font-black tracking-tight gold-text">KL</span>
-      </div>
-
-      <!-- Right Controls: Live Balance Pill + Icon-only Theme Button -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-[#12121e] border border-teal-400/35 rounded-full pl-3 pr-1 py-1 shadow-[0_0_16px_rgba(20,184,166,0.18)]">
-          <div class="flex items-baseline gap-1">
-            <span id="homeBalance" class="text-sm font-extrabold gold-text">10,000.00</span>
-            <span class="text-[10px] font-bold text-teal-300">BDT</span>
-          </div>
-          <button
-            id="topUpBtn"
-            type="button"
-            class="w-6 h-6 rounded-full gold-gradient text-black flex items-center justify-center shadow-md shadow-amber-500/25 transition active:scale-90"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Icon-only Header Action -->
-        <button
-          id="headerThemeBtn"
-          type="button"
-          class="w-9 h-9 rounded-xl bg-[#141420] border border-amber-500/30 text-amber-300 flex items-center justify-center transition active:scale-90 shrink-0"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 0 1 0-16Z"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 px-4 pt-4 space-y-5">
-
-      <!-- Prominent Search Bar (Icon-only controls, no helper text) -->
-      <section class="relative">
-        <div class="flex items-center gap-2 bg-[#131320] border border-purple-500/30 focus-within:border-amber-400/70 rounded-2xl px-3.5 py-2.5 shadow-lg shadow-black/40 transition">
-          <svg class="w-5 h-5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="m20 20-3.5-3.5"/>
-          </svg>
-          <input
-            id="searchInput"
-            type="search"
-            autocomplete="off"
-            spellcheck="false"
-            class="w-full bg-transparent text-white text-base font-medium outline-none placeholder-transparent"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            class="hidden w-7 h-7 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 items-center justify-center transition active:scale-90"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Home / Search Results View -->
-      <section id="homeView" class="space-y-4">
-        <div id="resultsContainer" class="space-y-3"></div>
-      </section>
-
-      <!-- Profile View (Minimal) -->
-      <section id="profileView" class="hidden space-y-4">
-        <div class="card-surface rounded-3xl p-6 flex flex-col items-center gap-3">
-          <div class="w-20 h-20 rounded-full gold-gradient p-0.5 shadow-lg shadow-amber-500/20">
-            <div class="w-full h-full rounded-full bg-[#11111b] flex items-center justify-center text-3xl">
-              <svg class="w-9 h-9 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/>
-              </svg>
-            </div>
-          </div>
-          <div class="text-lg font-extrabold text-white tracking-wide">KL</div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation (Strictly Icon-Only) -->
-    <nav class="fixed bottom-0 left-0 right-0 z-30 flex justify-center">
-      <div class="w-full max-w-md bg-[#0b0b12]/95 backdrop-blur-xl border-t border-white/10 px-6 py-2.5 flex items-center justify-between">
-        <button data-tab="home" type="button" class="nav-btn w-12 h-11 rounded-2xl flex items-center justify-center text-amber-400 bg-amber-500/15 transition active:scale-90">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/>
-          </svg>
-        </button>
-
-        <button data-tab="search" type="button" class="nav-btn w-12 h-11 rounded-2xl flex items-center justify-center text-slate-400 transition active:scale-90">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="m20 20-3.5-3.5"/>
-          </svg>
-        </button>
-
-        <button data-tab="favorites" type="button" class="nav-btn w-12 h-11 rounded-2xl flex items-center justify-center text-slate-400 transition active:scale-90">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/>
-          </svg>
-        </button>
-
-        <button data-tab="profile" type="button" class="nav-btn w-12 h-11 rounded-2xl flex items-center justify-center text-slate-400 transition active:scale-90">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- Full-Screen KL Loading Transition Overlay -->
-  <div
-    id="klLoader"
-    class="hidden fixed inset-0 z-[100] bg-mesh flex flex-col items-center justify-center px-6"
-  >
-    <div class="relative flex flex-col items-center gap-5 w-full max-w-xs">
-      <!-- Spinning multi-color ring + glowing KL -->
-      <div class="relative w-32 h-32 flex items-center justify-center">
-        <div class="absolute inset-0 rounded-full border-4 border-white/10"></div>
-        <div class="absolute inset-0 rounded-full border-4 border-t-amber-400 border-r-purple-500 border-b-teal-400 border-l-transparent kl-spinner"></div>
-        <div class="w-24 h-24 rounded-2xl gold-gradient flex items-center justify-center shadow-2xl kl-glow-anim">
-          <span class="text-black font-black text-4xl tracking-tighter">KL</span>
-        </div>
-      </div>
-
-      <!-- Dynamic Game Name -->
-      <div id="loaderGameName" class="text-2xl font-extrabold tracking-wide text-center gold-text uppercase"></div>
-
-      <!-- Sleek Animated Progress Bar -->
-      <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden border border-white/10">
-        <div
-          id="loaderProgressBar"
-          class="h-full w-0 rounded-full bg-gradient-to-r from-purple-500 via-teal-400 to-amber-400 transition-all duration-100 ease-linear"
-        ></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Full-Screen 3D Aviator Game View -->
-  <div id="aviatorView" class="hidden fixed inset-0 z-50 bg-[#0b0b10] flex flex-col overflow-y-auto no-scrollbar">
-    <div class="w-full max-w-md mx-auto flex flex-col min-h-screen pb-8">
-
-      <!-- Aviator Top Bar (Icon-only Lobby/Home & Menu buttons) -->
-      <header class="sticky top-0 z-30 bg-[#141419]/95 backdrop-blur-md border-b border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <button
-            id="aviatorBackBtn"
-            type="button"
-            class="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center active:scale-90 transition"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/>
-            </svg>
-          </button>
-          <span class="text-2xl font-black italic tracking-tighter text-[#e11d48] select-none">AirRush</span>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <div class="flex items-baseline gap-1 bg-black/40 border border-white/10 rounded-full px-3 py-1">
-            <span id="aviatorBalance" class="text-sm font-extrabold text-[#4ade80]">1,000.00</span>
-            <span class="text-[11px] font-bold text-slate-300">BDT</span>
-          </div>
-          <button
-            id="aviatorMenuBtn"
-            type="button"
-            class="w-9 h-9 rounded-full bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center active:scale-90 transition"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16"/>
-            </svg>
-          </button>
-        </div>
-      </header>
-
-      <!-- Live Multiplier History Bar -->
-      <div class="px-3 py-2 flex items-center gap-2 bg-[#0e0e14]">
-        <div id="multiplierHistory" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-      </div>
-
-      <!-- 3D Stage Container -->
-      <div class="px-2.5">
-        <div id="aviatorStage" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10 aviator-stage-bg shadow-2xl">
-          <!-- Three.js Canvas Mounted Here -->
-          <canvas id="aviatorCanvas" class="block w-full h-full"></canvas>
-
-          <!-- Centered Multiplier Overlay -->
-          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4">
-            <div id="flewAwayBadge" class="hidden text-sm sm:text-base font-extrabold tracking-widest text-rose-500 uppercase mb-1 drop-shadow">
-              FLEW AWAY!
-            </div>
-            <div id="multiplierDisplay" class="text-5xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
-              1.00x
-            </div>
-            <div id="waitingBarWrap" class="hidden mt-3 w-44 h-1.5 rounded-full bg-white/15 overflow-hidden">
-              <div id="waitingBar" class="h-full bg-[#e11d48] w-full transition-all duration-100 ease-linear"></div>
-            </div>
-          </div>
-
-          <!-- Bottom-right Player Count Badge -->
-          <div class="pointer-events-none absolute bottom-2.5 right-2.5 flex items-center gap-1.5 bg-black/65 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1">
-            <div class="flex -space-x-1.5">
-              <span class="w-4 h-4 rounded-full bg-amber-400 border border-black"></span>
-              <span class="w-4 h-4 rounded-full bg-purple-500 border border-black"></span>
-              <span class="w-4 h-4 rounded-full bg-teal-400 border border-black"></span>
-            </div>
-            <span id="playerCount" class="text-xs font-bold text-white">1,416</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dual Stacked Betting Panels -->
-      <div id="betPanelsContainer" class="px-2.5 mt-3 space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- Full-Screen STAR KL (5x5 Mines) Game View -->
-  <div id="starKlView" class="hidden fixed inset-0 z-50 bg-[#050508] flex flex-col overflow-y-auto no-scrollbar">
-    <div class="w-full max-w-md mx-auto flex flex-col min-h-screen justify-between px-3 py-3 gap-3 relative">
-
-      <!-- Game Lose / Cash Out Floating Banner Overlay -->
-      <div id="starKlBanner" class="hidden pointer-events-none fixed inset-0 z-[70] flex items-center justify-center px-6">
-        <div id="starKlBannerInner" class="px-8 py-4 rounded-2xl border-2 shadow-2xl text-center font-black text-3xl tracking-wider uppercase">
-          Game Lose
-        </div>
-      </div>
-
-      <!-- Auto Bet Rounds Setup Modal -->
-      <div id="starKlAutoModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-xs bg-[#11111a] border border-amber-400/40 rounded-3xl p-5 space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-black gold-text uppercase tracking-wide">অটো বেট রাউন্ড</h3>
-            <button id="starKlAutoModalClose" type="button" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center active:scale-90">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                <path d="M18 6 6 18M6 6l12 12"/>
-              </svg>
-            </button>
-          </div>
-          <p class="text-xs font-semibold text-slate-300">কতবার অটো বেট চালু হবে সিলেক্ট করুন:</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-rounds="3" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">3</button>
-            <button type="button" data-rounds="5" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">5</button>
-            <button type="button" data-rounds="10" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">10</button>
-            <button type="button" data-rounds="20" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">20</button>
-            <button type="button" data-rounds="50" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">50</button>
-            <button type="button" data-rounds="100" class="auto-round-opt py-2.5 rounded-xl bg-[#1a1a28] border border-white/15 text-white font-extrabold text-sm hover:border-amber-400 active:scale-95 transition">100</button>
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <input
-              id="starKlAutoCustomRounds"
-              type="number"
-              min="1"
-              max="999"
-              placeholder="কাস্টম"
-              class="flex-1 bg-[#07070b] border border-white/15 rounded-xl px-3 py-2 text-center text-white font-extrabold text-sm outline-none focus:border-amber-400"
-            />
-            <button id="starKlAutoConfirmRoundsBtn" type="button" class="px-5 py-2 rounded-xl gold-gradient text-black font-black text-sm active:scale-95 transition">
-              ওকে
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Bar -->
-      <header class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <!-- Icon-only Lobby/Back Button -->
-          <button
-            id="starKlBackBtn"
-            type="button"
-            class="w-10 h-10 rounded-full bg-[#12121a] border border-white/15 text-white flex items-center justify-center shadow-lg active:scale-90 transition"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/>
-            </svg>
-          </button>
-
-          <!-- Mines: 4 Pill -->
-          <div class="px-3.5 py-1.5 rounded-full bg-[#12121a] border border-white/15 text-slate-200 text-xs font-extrabold tracking-wide shadow">
-            Mines: 4
-          </div>
-        </div>
-
-        <!-- Dynamic Next Multiplier Gold Pill -->
-        <div id="starKlNextPill" class="px-4 py-1.5 rounded-full gold-gradient text-black text-xs font-black tracking-wide shadow-lg shadow-amber-500/25">
-          Next: 1.15x
-        </div>
-      </header>
-
-      <!-- Auto Selection Status Bar (Visible in auto-select or auto-running mode) -->
-      <div id="starKlAutoStatus" class="hidden px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-400/40 text-teal-300 text-xs font-bold flex items-center justify-between gap-2">
-        <span id="starKlAutoStatusText">অটো: ঘর সিলেক্ট করুন</span>
-        <span id="starKlAutoRoundsBadge" class="px-2.5 py-0.5 rounded-full bg-black/50 text-amber-300 font-black">0</span>
-      </div>
-
-      <!-- 5x5 Main Grid -->
-      <div class="flex-1 flex items-center justify-center py-1">
-        <div id="starKlGrid" class="w-full max-w-[360px] grid grid-cols-5 gap-2 p-2.5 rounded-2xl bg-[#0c0c12] border border-white/10 shadow-2xl"></div>
-      </div>
-
-      <!-- Controls Section Below Grid -->
-      <div class="space-y-2.5">
-        <!-- RANDOM + Auto Game Toggle Row -->
-        <div class="flex items-center justify-between gap-2.5">
-          <button
-            id="starKlRandomBtn"
-            type="button"
-            class="flex-1 py-2 rounded-full bg-[#14141e] border border-white/15 text-slate-200 text-xs font-extrabold tracking-wider uppercase active:scale-95 transition"
-          >
-            RANDOM
-          </button>
-
-          <label class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14141e] border border-white/15 cursor-pointer select-none">
-            <svg class="w-4 h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-              <path d="M3 3v5h5"/>
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-              <path d="M16 16h5v5"/>
-            </svg>
-            <input id="starKlAutoToggle" type="checkbox" class="sr-only peer" />
-            <div class="relative w-9 h-5 bg-[#2a2a3a] rounded-full peer peer-checked:bg-teal-500 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
-            <span class="text-xs font-bold text-slate-200">Auto Game</span>
-          </label>
-        </div>
-
-        <!-- Main Action Row: Icon-only Refresh + Transforming BET / CASH OUT Button -->
-        <div class="flex items-center gap-2.5 bg-[#111118] border border-white/10 rounded-2xl p-2.5">
-          <button
-            id="starKlResetBtn"
-            type="button"
-            class="w-14 h-14 shrink-0 rounded-full bg-[#1a1a26] border border-white/15 text-slate-200 flex items-center justify-center shadow-lg active:scale-90 transition"
-          >
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-            </svg>
-          </button>
-
-          <button
-            id="starKlActionBtn"
-            type="button"
-            class="flex-1 h-14 rounded-2xl bg-[#28a745] hover:bg-[#2fc051] border border-[#4ade80]/40 text-white font-black text-xl tracking-wide shadow-lg flex flex-col items-center justify-center leading-tight active:scale-[0.98] transition"
-          >
-            <span id="starKlActionTitle">BET</span>
-            <span id="starKlActionSub" class="hidden text-xs font-extrabold opacity-95"></span>
-          </button>
-        </div>
-
-        <!-- Bet Amount Bar -->
-        <div id="starKlBetControlsWrap" class="flex items-center justify-between gap-2 bg-[#111118] border border-white/10 rounded-full px-3 py-1.5 transition">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[11px] font-bold text-slate-400 shrink-0">Bet BDT</span>
-            <input
-              id="starKlBetInput"
-              type="number"
-              step="0.50"
-              min="0.50"
-              value="2.00"
-              class="w-20 bg-[#07070b] border border-white/10 rounded-full px-2.5 py-1 text-center text-white font-extrabold text-sm outline-none disabled:opacity-50 disabled:cursor-not-allowed"
-            />
-          </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="starKlMinusBtn" type="button" class="w-8 h-8 rounded-full bg-[#1e1e2c] border border-white/10 text-white font-black text-base flex items-center justify-center active:scale-90 transition disabled:opacity-40 disabled:pointer-events-none">−</button>
-            <button id="starKlCoinPresetBtn" type="button" class="w-8 h-8 rounded-full bg-[#1e1e2c] border border-amber-400/35 text-amber-300 flex items-center justify-center active:scale-90 transition disabled:opacity-40 disabled:pointer-events-none">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <ellipse cx="12" cy="6" rx="8" ry="3"/>
-                <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6c0 1.66-3.58 3-8 3S4 7.66 4 6Zm0 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6c0 1.66-3.58 3-8 3s-8-1.34-8-3Z"/>
-              </svg>
-            </button>
-            <button id="starKlPlusBtn" type="button" class="w-8 h-8 rounded-full bg-[#1e1e2c] border border-white/10 text-white font-black text-base flex items-center justify-center active:scale-90 transition disabled:opacity-40 disabled:pointer-events-none">+</button>
-          </div>
-        </div>
-
-        <!-- Bottom Status Bar -->
-        <footer class="flex items-center justify-between px-1 pt-0.5">
-          <div class="px-3.5 py-1 rounded-full bg-[#14141e] border border-amber-500/30 text-amber-300 text-xs font-black tracking-wider">
-            STAR KL
-          </div>
-          <div class="flex items-baseline gap-1">
-            <span id="starKlBalance" class="text-sm font-extrabold text-[#4ade80]">10,000.00</span>
-            <span class="text-[11px] font-bold text-slate-300">BDT</span>
-          </div>
-        </footer>
-      </div>
-    </div>
-  </div>
-
-
   <!-- Full-Screen FISH KL (Character Fishing Game) View -->
   <div id="fishKlView" class="hidden fixed inset-0 z-50 bg-[#05080f] flex flex-col overflow-y-auto no-scrollbar">
     <div class="w-full max-w-md mx-auto flex flex-col min-h-screen justify-between px-3 py-3 gap-2.5 relative">
@@ -2483,16 +1937,12 @@
     });
 
 
-    // ================= FISH KL (3D REALISTIC CHARACTER FISHING GAME) ENGINE =================
+    // ================= FISH KL (CHARACTER FISHING GAME) ENGINE =================
     const fishKlView = document.getElementById('fishKlView');
     const fishKlCanvas = document.getElementById('fishKlCanvas');
     const fishKlCtx = fishKlCanvas.getContext('2d');
     const fishKlBanner = document.getElementById('fishKlBanner');
     const fishKlBannerInner = document.getElementById('fishKlBannerInner');
-    const fishKlBigWinBanner = document.getElementById('fishKlBigWinBanner');
-    const fishKlBigWinFish = document.getElementById('fishKlBigWinFish');
-    const fishKlBigWinAmount = document.getElementById('fishKlBigWinAmount');
-    const fishKlWinBox = document.getElementById('fishKlWinBox');
     const fishKlRoundBadge = document.getElementById('fishKlRoundBadge');
     const fishKlActionBtn = document.getElementById('fishKlActionBtn');
     const fishKlActionTitle = document.getElementById('fishKlActionTitle');
@@ -2507,17 +1957,15 @@
     const fishKlAutoCustomRounds = document.getElementById('fishKlAutoCustomRounds');
     const fishKlAutoConfirmRoundsBtn = document.getElementById('fishKlAutoConfirmRoundsBtn');
 
-    const FISH_BET_STEPS = [0.5, 1, 2, 3, 5, 10, 20, 30, 40, 50, 100, 200, 300, 500, 1000, 1500, 2000];
-
     const fishGame = {
       open: false,
       rafId: null,
-      phase: 'idle', // 'idle' | 'casting'
-      betIndex: 0,
-      bet: 0.50,
-      lastWin: 0,
+      phase: 'idle', // 'idle' | 'casting' | 'reeling'
+      bet: 2.00,
       aimX: 0.5,
-      hookY: 98,
+      hookY: 96,
+      targetY: 260,
+      caughtFish: null,
       leaps: [],
       splashes: [],
       nextLeapAt: 0,
@@ -2530,61 +1978,51 @@
       autoRemaining: 0,
       autoTimer: null,
       bannerTimer: null,
-      bigWinTimer: null
+      fishes: [
+        { x: 60, y: 195, vx: 1.35, size: 16, mult: 1.4, emoji: '🐟', mine: false },
+        { x: 240, y: 235, vx: -1.1, size: 18, mult: 2.1, emoji: '🐠', mine: false },
+        { x: 140, y: 275, vx: 1.6, size: 22, mult: 3.5, emoji: '🐡', mine: false },
+        { x: 310, y: 315, vx: -0.95, size: 26, mult: 6.5, emoji: '🦈', mine: false },
+        { x: 190, y: 215, vx: 0.8, size: 17, mult: 0, emoji: '💣', mine: true },
+        { x: 95, y: 300, vx: -1.25, size: 17, mult: 0, emoji: '💣', mine: true }
+      ]
     };
-
-    function formatBetStep(val) {
-      return val < 1 ? val.toFixed(2) : val.toFixed(0);
-    }
 
     function showFishBanner(text, isWin) {
       if (fishGame.bannerTimer) clearTimeout(fishGame.bannerTimer);
       fishKlBannerInner.textContent = text;
       fishKlBannerInner.className = isWin
-        ? 'px-5 py-2 rounded-full border border-amber-300/80 bg-black/90 text-amber-200 shadow-xl text-center font-black text-sm tracking-wide banner-flash'
-        : 'px-5 py-2 rounded-full border border-rose-500/80 bg-black/90 text-rose-300 shadow-xl text-center font-black text-sm tracking-wide banner-flash';
+        ? 'px-7 py-3.5 rounded-2xl border-2 border-amber-300 bg-black/90 text-amber-300 shadow-[0_0_35px_rgba(245,158,11,0.5)] text-center font-black text-2xl tracking-wider uppercase banner-flash'
+        : 'px-7 py-3.5 rounded-2xl border-2 border-rose-500 bg-black/90 text-rose-500 shadow-[0_0_35px_rgba(244,63,94,0.55)] text-center font-black text-2xl tracking-wider uppercase banner-flash';
       fishKlBanner.classList.remove('hidden');
-      fishGame.bannerTimer = setTimeout(() => fishKlBanner.classList.add('hidden'), 1300);
-    }
-
-    function showBigWinBanner(emoji, amount) {
-      if (fishGame.bigWinTimer) clearTimeout(fishGame.bigWinTimer);
-      fishKlBigWinFish.textContent = emoji;
-      fishKlBigWinAmount.textContent = `+${formatMoney(amount)} BDT`;
-      fishKlBigWinBanner.classList.remove('hidden');
-      fishGame.bigWinTimer = setTimeout(() => {
-        fishKlBigWinBanner.classList.add('hidden');
-      }, 1700);
+      fishGame.bannerTimer = setTimeout(() => fishKlBanner.classList.add('hidden'), 1400);
     }
 
     function setFishBetLocked(locked) {
+      fishKlBetInput.disabled = locked;
       fishKlMinusBtn.disabled = locked;
       fishKlPlusBtn.disabled = locked;
     }
 
     function updateFishUI() {
-      fishGame.bet = FISH_BET_STEPS[fishGame.betIndex];
-      fishKlBetInput.value = formatBetStep(fishGame.bet);
-      fishKlWinBox.textContent = `${formatMoney(fishGame.lastWin)} BDT`;
-
       const locked = fishGame.phase !== 'idle' || fishGame.autoRunning;
       setFishBetLocked(locked);
 
       if (fishGame.autoRunning) {
         fishKlRoundBadge.textContent = `Auto: ${fishGame.autoRemaining}/${fishGame.autoTotal}`;
-        fishKlActionBtn.className = 'w-full py-2.5 rounded-2xl bg-[#dc2626] border border-rose-400/40 text-white font-black text-base tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition';
+        fishKlActionBtn.className = 'flex-1 h-13 py-2.5 rounded-2xl bg-[#dc2626] border border-rose-400/40 text-white font-black text-lg tracking-wide shadow-lg flex flex-col items-center justify-center leading-tight active:scale-[0.98] transition';
         fishKlActionTitle.textContent = 'STOP AUTO';
-        fishKlActionSub.textContent = `(${fishGame.autoRemaining})`;
+        fishKlActionSub.textContent = `বাকি: ${fishGame.autoRemaining}`;
       } else if (fishGame.autoSelecting) {
         fishKlRoundBadge.textContent = `Auto: ${fishGame.autoTotal}x`;
-        fishKlActionBtn.className = 'w-full py-2.5 rounded-2xl bg-teal-500 border border-teal-300/40 text-black font-black text-base tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition';
+        fishKlActionBtn.className = 'flex-1 h-13 py-2.5 rounded-2xl bg-teal-500 border border-teal-300/40 text-black font-black text-lg tracking-wide shadow-lg flex flex-col items-center justify-center leading-tight active:scale-[0.98] transition';
         fishKlActionTitle.textContent = 'START AUTO';
-        fishKlActionSub.textContent = `${fishGame.autoTotal}x | ${formatBetStep(fishGame.bet)} BDT`;
+        fishKlActionSub.textContent = `${fishGame.autoTotal} বার | ${formatMoney(fishGame.bet)} BDT`;
       } else {
         fishKlRoundBadge.textContent = 'Manual';
-        fishKlActionBtn.className = 'w-full py-2.5 rounded-2xl bg-[#28a745] hover:bg-[#2fc051] border border-[#4ade80]/40 text-white font-black text-base tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition';
+        fishKlActionBtn.className = 'flex-1 h-13 py-2.5 rounded-2xl bg-[#28a745] hover:bg-[#2fc051] border border-[#4ade80]/40 text-white font-black text-lg tracking-wide shadow-lg flex flex-col items-center justify-center leading-tight active:scale-[0.98] transition';
         fishKlActionTitle.textContent = fishGame.phase === 'idle' ? 'CAST BET' : 'CATCHING...';
-        fishKlActionSub.textContent = `${formatBetStep(fishGame.bet)} BDT`;
+        fishKlActionSub.textContent = `${formatMoney(fishGame.bet)} BDT`;
       }
     }
 
@@ -2597,10 +2035,12 @@
       updateFishUI();
     }
 
-    function castFishCast() {
+    function castFishCast(isAuto = false) {
       if (fishGame.phase !== 'idle') return;
-      const betAmt = FISH_BET_STEPS[fishGame.betIndex];
+      const val = parseFloat(fishKlBetInput.value);
+      const betAmt = isNaN(val) || val < 0.5 ? 2.00 : val;
       fishGame.bet = betAmt;
+      fishKlBetInput.value = betAmt.toFixed(2);
 
       if (state.balance < fishGame.bet) {
         showFishBanner('Low Balance', false);
@@ -2613,13 +2053,14 @@
 
       fishGame.phase = 'casting';
       fishGame.hookY = 98;
+      fishGame.targetY = 195 + Math.random() * 125;
+      fishGame.caughtFish = null;
       updateFishUI();
     }
 
     function resizeFishCanvas() {
-      const rect = fishKlCanvas.getBoundingClientRect();
-      const w = Math.max(300, rect.width || fishKlCanvas.clientWidth || 360);
-      const h = Math.max(220, rect.height || fishKlCanvas.clientHeight || 280);
+      const w = fishKlCanvas.clientWidth || 360;
+      const h = 370;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       fishKlCanvas.width = Math.floor(w * dpr);
       fishKlCanvas.height = Math.floor(h * dpr);
@@ -2627,15 +2068,16 @@
     }
 
     function getSignboardFish(bet) {
-      const scale = bet / 0.50;
-      if (bet <= 1) {
+      // Scale smoothly with bet relative to 0.50 BDT baseline
+      const scale = Math.max(0.1, bet / 0.50);
+      if (bet <= 0.75) {
         return [
           { emoji: '🦀', name: 'কাকড়া', price: 20 * scale },
           { emoji: '🪼', name: 'জেলিফিশ', price: 50 * scale },
           { emoji: '🦑', name: 'স্কুইড', price: 100 * scale }
         ];
       }
-      if (bet <= 10) {
+      if (bet <= 2.5) {
         return [
           { emoji: '🐙', name: 'অক্টোপাস', price: 60 * scale },
           { emoji: '🦐', name: 'চিংড়ি', price: 140 * scale },
@@ -2649,79 +2091,60 @@
       ];
     }
 
-    function getBigWinThreshold(bet) {
-      // 0.50 -> 10, 1 -> 20, 2 -> 40, scales linearly (20x bet)
-      return bet * 20;
-    }
-
     function pickFishForBet(bet) {
+      // Cycle pattern requested:
+      // 1st tap: ~0.30, 2nd tap: ~0.23, 3rd tap: ~10, 4th tap: ~1, then repeats with bet scaling
       fishGame.tapCount += 1;
+      const step = ((fishGame.tapCount - 1) % 4) + 1;
+      const scale = bet / 2.0; // 2.00 BDT baseline
       const board = getSignboardFish(bet);
-      const r = Math.random();
 
-      // ~48% Miss / no catch (signboard fish only pops sometimes)
-      if (r < 0.48) {
-        return { emoji: '💧', name: 'মিস', amount: 0 };
+      if (step === 1) {
+        return { emoji: '🐟', name: 'ছোট মাছ', amount: Math.max(0.01, 0.30 * scale), big: false };
       }
-
-      // ~30% Small catch (0.25x - 0.65x bet)
-      if (r < 0.78) {
-        const mult = 0.25 + Math.random() * 0.40;
-        const emoji = Math.random() < 0.5 ? '🐟' : '🐠';
-        return { emoji, name: 'ছোট মাছ', amount: Number((bet * mult).toFixed(2)) };
+      if (step === 2) {
+        return { emoji: '🐠', name: 'রঙিন মাছ', amount: Math.max(0.01, 0.23 * scale), big: false };
       }
-
-      // ~18% Medium catch (1.1x - 2.8x bet)
-      if (r < 0.96) {
-        const mult = 1.1 + Math.random() * 1.7;
-        const pick = board[0] || { emoji: '🦀', name: 'কাকড়া' };
-        return { emoji: pick.emoji, name: pick.name, amount: Number((bet * mult).toFixed(2)) };
+      if (step === 3) {
+        const pick = board[1] || { emoji: '🪼', name: 'জেলিফিশ' };
+        return { emoji: pick.emoji, name: pick.name, amount: Math.max(0.05, 10.0 * scale), big: true };
       }
-
-      // ~4% Rare BIG WIN (20x bet: 0.50 -> 10, 1 -> 20, 2 -> 40)
-      const pick = board[Math.floor(Math.random() * board.length)] || { emoji: '🦑', name: 'স্কুইড' };
-      return { emoji: pick.emoji, name: pick.name, amount: getBigWinThreshold(bet) };
+      // step === 4
+      const pick = board[0] || { emoji: '🦀', name: 'কাকড়া' };
+      return { emoji: pick.emoji, name: pick.name, amount: Math.max(0.02, 1.0 * scale), big: false };
     }
 
-    function spawnRiverLeap(w, waterY) {
+    function spawnRiverLeap(w) {
       const board = getSignboardFish(fishGame.bet);
       const pick = board[Math.floor(Math.random() * board.length)];
       const dir = Math.random() < 0.5 ? 1 : -1;
-      const startX = dir === 1 ? 28 + Math.random() * (w * 0.42) : w * 0.58 + Math.random() * (w * 0.34);
+      const startX = dir === 1 ? 32 + Math.random() * (w * 0.45) : w * 0.55 + Math.random() * (w * 0.35);
       fishGame.leaps.push({
         x: startX,
-        y: waterY + 2,
-        vx: dir * (1.8 + Math.random() * 1.4),
-        vy: -(5.6 + Math.random() * 1.8),
-        gravity: 0.23,
+        y: 126,
+        vx: dir * (1.7 + Math.random() * 1.4),
+        vy: -(5.6 + Math.random() * 2.0),
+        gravity: 0.22,
         emoji: pick.emoji,
         size: 26,
         rotation: 0
       });
-      fishGame.splashes.push({ x: startX, y: waterY, r: 4, alpha: 0.9 });
+      fishGame.splashes.push({ x: startX, y: 124, r: 4, alpha: 0.9 });
     }
 
-    function drawSignboard(ctx, anglerX, bet, waterY) {
+    function drawSignboard(ctx, anglerX, bet) {
       const board = getSignboardFish(bet);
-      const bw = 154;
-      const bh = 72;
-      const bx = Math.max(8, Math.min(ctx.canvas.clientWidth - bw - 8, anglerX - bw / 2));
-      const by = 10;
+      const bw = 156;
+      const bh = 78;
+      const bx = Math.max(10, Math.min(ctx.canvas.clientWidth - bw - 10, anglerX - bw / 2));
+      const by = 14;
 
-      // 3D wooden/metal post
-      ctx.fillStyle = '#334155';
-      ctx.fillRect(bx + bw / 2 - 4, by + bh, 8, waterY - (by + bh));
+      // Signboard post
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(bx + bw / 2 - 4, by + bh, 8, 128 - (by + bh));
 
-      // Signboard shadow + frame
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath();
-      ctx.roundRect(bx + 3, by + 4, bw, bh, 10);
-      ctx.fill();
-
-      const boardGrad = ctx.createLinearGradient(bx, by, bx, by + bh);
-      boardGrad.addColorStop(0, '#1e293b');
-      boardGrad.addColorStop(1, '#0b1120');
-      ctx.fillStyle = boardGrad;
+      // Board frame
+      ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = '#f59e0b';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2729,152 +2152,104 @@
       ctx.fill();
       ctx.stroke();
 
-      // Header
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
-      ctx.fillRect(bx + 1, by + 1, bw - 2, 16);
+      // Header strip
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+      ctx.fillRect(bx + 1, by + 1, bw - 2, 18);
       ctx.fillStyle = '#fde68a';
-      ctx.font = 'bold 9.5px Inter, sans-serif';
+      ctx.font = 'bold 10px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`BET ${formatBetStep(bet)} BDT`, bx + bw / 2, by + 9);
+      ctx.fillText(`BET ${bet.toFixed(2)} BDT`, bx + bw / 2, by + 10);
 
-      // 3 fish rows
+      // 3 fish rows with logo, name, price
       board.forEach((item, idx) => {
-        const ry = by + 27 + idx * 14.5;
+        const ry = by + 30 + idx * 15.5;
         ctx.textAlign = 'left';
-        ctx.font = '11.5px Inter, sans-serif';
-        ctx.fillText(item.emoji, bx + 7, ry);
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText(item.emoji, bx + 8, ry);
 
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = 'bold 9.5px Inter, sans-serif';
-        ctx.fillText(item.name, bx + 24, ry);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.fillText(item.name, bx + 26, ry);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#4ade80';
-        ctx.font = 'bold 9.5px Inter, sans-serif';
-        ctx.fillText(`${item.price.toFixed(0)}৳`, bx + bw - 7, ry);
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.fillText(`${item.price.toFixed(0)}৳`, bx + bw - 8, ry);
       });
-    }
-
-    function drawRealistic3DAngler(ctx, x, y, time) {
-      const bob = Math.sin(time * 0.004) * 1.4;
-
-      // Ground shadow on dock
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-      ctx.beginPath();
-      ctx.ellipse(x, y + 2, 18, 4.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Legs (3D shaded)
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(x - 5, y);
-      ctx.lineTo(x - 6, y - 16 + bob);
-      ctx.moveTo(x + 5, y);
-      ctx.lineTo(x + 6, y - 16 + bob);
-      ctx.stroke();
-
-      // Torso jacket gradient
-      const torsoGrad = ctx.createLinearGradient(x - 12, y - 40, x + 12, y - 14);
-      torsoGrad.addColorStop(0, '#fbbf24');
-      torsoGrad.addColorStop(1, '#b45309');
-      ctx.fillStyle = torsoGrad;
-      ctx.beginPath();
-      ctx.roundRect(x - 11, y - 39 + bob, 22, 24, 6);
-      ctx.fill();
-
-      // Head with 3D lighting
-      const headGrad = ctx.createRadialGradient(x - 3, y - 50 + bob, 2, x, y - 47 + bob, 10);
-      headGrad.addColorStop(0, '#fef3c7');
-      headGrad.addColorStop(1, '#d97706');
-      ctx.fillStyle = headGrad;
-      ctx.beginPath();
-      ctx.arc(x, y - 47 + bob, 9.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Cap
-      ctx.fillStyle = '#0f766e';
-      ctx.beginPath();
-      ctx.arc(x, y - 51 + bob, 9.5, Math.PI, 0);
-      ctx.fill();
-      ctx.fillRect(x - 12, y - 52 + bob, 24, 4);
     }
 
     function drawFishGame() {
       if (!fishGame.open) return;
       fishGame.rafId = requestAnimationFrame(drawFishGame);
 
-      const rect = fishKlCanvas.getBoundingClientRect();
-      const w = Math.max(300, rect.width || fishKlCanvas.clientWidth || 360);
-      const h = Math.max(220, rect.height || fishKlCanvas.clientHeight || 280);
+      const w = fishKlCanvas.clientWidth || 360;
+      const h = 370;
       const ctx = fishKlCtx;
       const now = performance.now();
-      const waterY = Math.round(h * 0.44);
 
-      // 3D Sky & Horizon
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, waterY);
-      skyGrad.addColorStop(0, '#070f24');
-      skyGrad.addColorStop(0.65, '#132a4a');
-      skyGrad.addColorStop(1, '#1e4663');
+      // Sky + River gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 125);
+      skyGrad.addColorStop(0, '#0b1326');
+      skyGrad.addColorStop(1, '#13283d');
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, waterY);
+      ctx.fillRect(0, 0, w, 125);
 
-      // Distant 3D mountain silhouettes
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-      ctx.beginPath();
-      ctx.moveTo(0, waterY);
-      ctx.lineTo(w * 0.18, waterY - 32);
-      ctx.lineTo(w * 0.38, waterY - 12);
-      ctx.lineTo(w * 0.65, waterY - 38);
-      ctx.lineTo(w * 0.88, waterY - 16);
-      ctx.lineTo(w, waterY - 26);
-      ctx.lineTo(w, waterY);
-      ctx.closePath();
-      ctx.fill();
+      const seaGrad = ctx.createLinearGradient(0, 125, 0, h);
+      seaGrad.addColorStop(0, '#083344');
+      seaGrad.addColorStop(1, '#04121d');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, 125, w, h - 125);
 
-      // 3D Perspective River Water
-      const waterGrad = ctx.createLinearGradient(0, waterY, 0, h);
-      waterGrad.addColorStop(0, '#0e7490');
-      waterGrad.addColorStop(0.45, '#083344');
-      waterGrad.addColorStop(1, '#020c14');
-      ctx.fillStyle = waterGrad;
-      ctx.fillRect(0, waterY, w, h - waterY);
-
-      // Perspective caustic light bands
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.18)';
+      // Subtle river ripples only (no underwater fish, no bombs, no fishing line/hook)
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
       ctx.lineWidth = 1.5;
       for (let r = 0; r < 5; r++) {
-        const t = r / 4;
-        const ry = waterY + 12 + t * (h - waterY - 20);
-        const shift = Math.sin(now * 0.0022 + r * 1.1) * (12 + t * 14);
+        const ry = 148 + r * 44;
+        const offset = Math.sin(now * 0.002 + r) * 18;
         ctx.beginPath();
-        ctx.moveTo(14 + shift, ry);
-        ctx.quadraticCurveTo(w * 0.5, ry - 4 - t * 4, w - 14 - shift, ry);
+        ctx.moveTo(24 + offset, ry);
+        ctx.quadraticCurveTo(w * 0.5, ry - 7 + Math.cos(now * 0.0025 + r) * 5, w - 24 - offset, ry);
         ctx.stroke();
       }
 
-      // Wooden 3D Dock
-      const dockGrad = ctx.createLinearGradient(0, waterY - 12, 0, waterY + 4);
-      dockGrad.addColorStop(0, '#5c3a21');
-      dockGrad.addColorStop(1, '#2b180b');
-      ctx.fillStyle = dockGrad;
-      ctx.fillRect(0, waterY - 12, w, 16);
+      // Dock
+      ctx.fillStyle = '#3b2414';
+      ctx.fillRect(0, 114, w, 14);
 
-      // Signboard behind the character
+      // Character (Angler) on dock - no rod, no line, no hook
       const anglerX = w * fishGame.aimX;
-      drawSignboard(ctx, anglerX, fishGame.bet, waterY);
+      const anglerY = 114;
 
-      // 3D Character
-      drawRealistic3DAngler(ctx, anglerX, waterY - 12, now);
+      // Game signboard behind the character
+      drawSignboard(ctx, anglerX, fishGame.bet);
 
-      // Random/scheduled river leaps: 8s, 10s, 5s, 9s, 4s
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(anglerX - 5, anglerY);
+      ctx.lineTo(anglerX - 7, anglerY - 16);
+      ctx.moveTo(anglerX + 5, anglerY);
+      ctx.lineTo(anglerX + 7, anglerY - 16);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(anglerX - 10, anglerY - 38, 20, 23);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(anglerX, anglerY - 47, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#14b8a6';
+      ctx.fillRect(anglerX - 12, anglerY - 56, 24, 5);
+
+      // Leaping fish intervals: 8s, 10s, 5s, 9s, 4s
       if (fishGame.nextLeapAt === 0) {
         fishGame.nextLeapAt = now + fishGame.leapDelays[0];
       }
       if (now >= fishGame.nextLeapAt) {
-        spawnRiverLeap(w, waterY);
+        spawnRiverLeap(w);
         const delay = fishGame.leapDelays[fishGame.leapIndex % fishGame.leapDelays.length];
         fishGame.leapIndex += 1;
         fishGame.nextLeapAt = now + delay;
@@ -2883,8 +2258,8 @@
       // Water splashes
       for (let i = fishGame.splashes.length - 1; i >= 0; i--) {
         const sp = fishGame.splashes[i];
-        sp.r += 0.95;
-        sp.alpha -= 0.026;
+        sp.r += 0.9;
+        sp.alpha -= 0.025;
         if (sp.alpha <= 0) {
           fishGame.splashes.splice(i, 1);
           continue;
@@ -2892,11 +2267,11 @@
         ctx.strokeStyle = `rgba(186, 230, 253, ${sp.alpha.toFixed(2)})`;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(sp.x, sp.y, sp.r * 1.6, sp.r * 0.45, 0, 0, Math.PI * 2);
+        ctx.ellipse(sp.x, sp.y, sp.r * 1.5, sp.r * 0.45, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Leaping fish
+      // Leaping fish above/across the river surface
       for (let i = fishGame.leaps.length - 1; i >= 0; i--) {
         const lp = fishGame.leaps[i];
         const prevY = lp.y;
@@ -2905,11 +2280,11 @@
         lp.vy += lp.gravity;
         lp.rotation = Math.atan2(lp.vy, lp.vx);
 
-        if (prevY < waterY && lp.y >= waterY && lp.vy > 0) {
-          fishGame.splashes.push({ x: lp.x, y: waterY, r: 5, alpha: 0.95 });
+        if (prevY < 125 && lp.y >= 125 && lp.vy > 0) {
+          fishGame.splashes.push({ x: lp.x, y: 125, r: 5, alpha: 0.95 });
         }
 
-        if (lp.y > waterY + 42 || lp.x < -30 || lp.x > w + 30) {
+        if (lp.y > 165 || lp.x < -30 || lp.x > w + 30) {
           fishGame.leaps.splice(i, 1);
           continue;
         }
@@ -2924,43 +2299,29 @@
         ctx.restore();
       }
 
-      // Every tap on BET pops a fish out of the river
-      if (fishGame.phase === 'casting') {
-        fishGame.hookY += 28;
-        if (fishGame.hookY >= waterY + 12) {
+      // Every tap on BET immediately pops a fish out of the river
+      if (fishGame.phase === 'casting' || fishGame.phase === 'reeling') {
+        fishGame.hookY += 24;
+        if (fishGame.hookY >= 130) {
           const caught = pickFishForBet(fishGame.bet);
           fishGame.phase = 'idle';
           fishGame.hookY = 98;
 
-          const isMiss = caught.amount <= 0;
-          const isBigWin = caught.amount >= getBigWinThreshold(fishGame.bet);
-
-          fishGame.splashes.push({ x: anglerX, y: waterY, r: isMiss ? 5 : 8, alpha: isMiss ? 0.6 : 1 });
-
-          if (!isMiss) {
-            fishGame.leaps.push({
-              x: anglerX,
-              y: waterY,
-              vx: (Math.random() < 0.5 ? -1 : 1) * 1.5,
-              vy: -7.5,
-              gravity: 0.24,
-              emoji: caught.emoji,
-              size: isBigWin ? 38 : 30,
-              rotation: 0
-            });
-          }
+          fishGame.leaps.push({
+            x: anglerX,
+            y: 125,
+            vx: (Math.random() < 0.5 ? -1 : 1) * 1.5,
+            vy: -7.4,
+            gravity: 0.24,
+            emoji: caught.emoji,
+            size: caught.big ? 38 : 30,
+            rotation: 0
+          });
+          fishGame.splashes.push({ x: anglerX, y: 125, r: 8, alpha: 1 });
 
           state.balance += caught.amount;
-          fishGame.lastWin = caught.amount;
           updateBalanceUI();
-
-          if (isBigWin) {
-            showBigWinBanner(caught.emoji, caught.amount);
-          } else if (isMiss) {
-            showFishBanner('💧 কিছু ওঠেনি (0.00 BDT)', false);
-          } else {
-            showFishBanner(`${caught.emoji} ${caught.name} +${formatMoney(caught.amount)} BDT`, true);
-          }
+          showFishBanner(`${caught.emoji} ${caught.name} +${formatMoney(caught.amount)} BDT`, true);
 
           if (fishGame.autoRunning) {
             fishGame.autoRemaining -= 1;
@@ -2968,7 +2329,7 @@
               stopFishAuto(true);
             } else {
               updateFishUI();
-              fishGame.autoTimer = setTimeout(() => castFishCast(), 750);
+              fishGame.autoTimer = setTimeout(() => castFishCast(true), 650);
             }
           }
           updateFishUI();
@@ -2995,10 +2356,6 @@
     }
 
     document.getElementById('fishKlBackBtn').addEventListener('click', closeFishKl);
-    window.addEventListener('resize', () => {
-      if (fishGame.open) resizeFishCanvas();
-    });
-
     fishKlSwitchSideBtn.addEventListener('click', () => {
       fishGame.aimX = fishGame.aimX < 0.5 ? 0.72 : 0.28;
     });
@@ -3011,9 +2368,9 @@
         fishGame.autoRunning = true;
         fishGame.autoRemaining = fishGame.autoTotal;
         updateFishUI();
-        castFishCast();
+        castFishCast(true);
       } else {
-        castFishCast();
+        castFishCast(false);
       }
     });
 
@@ -3054,19 +2411,31 @@
       updateFishUI();
     });
 
+    fishKlBetInput.addEventListener('input', () => {
+      const v = parseFloat(fishKlBetInput.value);
+      if (!isNaN(v) && v >= 0.5) {
+        fishGame.bet = v;
+        updateFishUI();
+      }
+    });
+
     fishKlMinusBtn.addEventListener('click', () => {
       if (fishGame.phase !== 'idle' || fishGame.autoRunning) return;
-      fishGame.betIndex = Math.max(0, fishGame.betIndex - 1);
+      const v = parseFloat(fishKlBetInput.value) || 2.00;
+      fishKlBetInput.value = Math.max(0.50, v - (v > 5 ? 5 : 0.5)).toFixed(2);
+      fishGame.bet = parseFloat(fishKlBetInput.value);
       updateFishUI();
     });
 
     fishKlPlusBtn.addEventListener('click', () => {
       if (fishGame.phase !== 'idle' || fishGame.autoRunning) return;
-      fishGame.betIndex = Math.min(FISH_BET_STEPS.length - 1, fishGame.betIndex + 1);
+      const v = parseFloat(fishKlBetInput.value) || 2.00;
+      fishKlBetInput.value = Math.min(50000, v + (v >= 10 ? 5 : 0.5)).toFixed(2);
+      fishGame.bet = parseFloat(fishKlBetInput.value);
       updateFishUI();
     });
 
-// Init
+    // Init
     updateBalanceUI();
     renderView();
   </script>
